@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная</title>
+</head>
+<body>
+<div>
+    <h2>Клиенты компании</h2>
+    <a href="create/">Добавить клиента</a>
+    <table>
+        <thead>
+        <th>Фамилия</th><th>Телефон</th><th>Адрес</th><th></th>
+        </thead>
+        {% for client in clients %}
+        <tr>
+            <td>{{ client.surname }}</td>
+            <td>{{ client.phone }}</td>
+            <td>{{ client.adress }}</td>
+            <td>
+                <a href="edit/{{client.id}}">Изменить</a> |
+                <a href="delete/{{client.id}}">Удалить</a>
+            </td>
+        </tr>
+        {% for order in orders %}
+        {% if order.customer_id == client.id %}
+        <tr style="font-size: 12pt">
+            <td> {{ order.id }} </td>
+            <td> {{ order.order_date|date:"c"}} </td>
+            <td></td><td></td>
+        </tr>
+        {% endif %}
+        {% endfor %}
+        {% endfor %}
+    </table>
+</div>>
+</body>
+</html>
